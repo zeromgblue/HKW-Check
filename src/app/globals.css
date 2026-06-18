@@ -1,40 +1,60 @@
+@import url('https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap');
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --primary: #0056b3;      /* Blue */
+  --primary-light: #4da3ff;
+  --primary-dark: #003d82;
+  --white: #ffffff;
+  --bg-color: #f4f7f6;
+  --text-dark: #333333;
+  --text-light: #666666;
+  --danger: #dc3545;
+  --success: #28a745;
+  --warning: #ffc107;
+  --border-color: #e0e0e0;
+  
+  /* Additional variables for Student Dashboard Glassmorphism */
+  --page-bg: #f8fafc;
+  --glass-bg: rgba(255, 255, 255, 0.85);
+  --glass-border: rgba(0, 0, 0, 0.06);
+  --list-bg: rgba(248, 250, 252, 0.85);
+  --list-border: rgba(0, 0, 0, 0.07);
+  --hover-bg: rgba(255,255,255,0.95);
+  --sidebar-hover: #f0f7ff;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-html {
-  height: 100%;
-}
-
-html,
-body {
-  max-width: 100vw;
-  overflow-x: hidden;
-}
-
-body {
-  min-height: 100%;
-  display: flex;
-  flex-direction: column;
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+[data-theme='dark'] {
+  --primary: #4da3ff;
+  --primary-light: #7cb9ff;
+  --primary-dark: #2185ff;
+  --white: #1e1e1e;
+  --bg-color: #121212;
+  --text-dark: #f0f0f0;
+  --text-light: #a0a0a0;
+  --danger: #ff4d4d;
+  --success: #34c759;
+  --warning: #ffcc00;
+  --border-color: #333333;
+  
+  --page-bg: #121212;
+  --glass-bg: rgba(30, 30, 30, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --list-bg: rgba(45, 45, 45, 0.85);
+  --list-border: rgba(255, 255, 255, 0.08);
+  --hover-bg: rgba(60, 60, 60, 0.95);
+  --sidebar-hover: rgba(255, 255, 255, 0.05);
 }
 
 * {
   box-sizing: border-box;
-  padding: 0;
   margin: 0;
+  padding: 0;
+}
+
+html, body {
+  font-family: 'Prompt', sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-dark);
 }
 
 a {
@@ -42,8 +62,7 @@ a {
   text-decoration: none;
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
-  }
+button {
+  cursor: pointer;
+  font-family: inherit;
 }

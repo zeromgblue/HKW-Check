@@ -1,66 +1,53 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+'use client'
+
+import { useRouter } from 'next/navigation'
+import Image from 'next/image'
+import styles from './page.module.css'
+import { GraduationCap, Users } from 'lucide-react'
 
 export default function Home() {
+  const router = useRouter()
+  
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>To get started, edit the page.tsx file.</h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className={styles.container}>
+      <div className={styles.blob1}></div>
+      <div className={styles.blob2}></div>
+      
+      <div className={styles.card}>
+        <div className={styles.logoContainer}>
+          <Image 
+            src="/logo.png" 
+            alt="School Logo" 
+            width={120} 
+            height={120} 
+            className={styles.logo}
+            priority
+          />
         </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+        <h1 className={styles.title}>ระบบติดตามงานนักเรียน</h1>
+        <h2 className={styles.subtitle}>โรงเรียนฮั่วเคี้ยววิทยาลัย ขอนแก่น</h2>
+        
+        <div className={styles.buttonGroup}>
+          <button 
+            className={styles.primaryButton}
+            onClick={() => router.push('/teacher')}
           >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            <GraduationCap size={20} className={styles.icon} />
+            ส่วนของคุณครู (Teacher)
+          </button>
+          <button 
+            className={styles.secondaryButton}
+            onClick={() => router.push('/student')}
           >
-            Documentation
-          </a>
+            <Users size={20} className={styles.icon} />
+            ส่วนของนักเรียนและผู้ปกครอง
+          </button>
         </div>
-      </main>
+        
+        <div className={styles.footer}>
+          <p>© 2026 Hua Chiew Wittayalai School. All rights reserved.</p>
+        </div>
+      </div>
     </div>
-  );
+  )
 }
