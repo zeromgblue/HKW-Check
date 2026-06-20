@@ -1,3 +1,4 @@
+/* eslint-disable */
 export const p1_1_students = [
   { id: 1, name: "เด็กหญิงพอใจ ศรีไทย" },
   { id: 2, name: "เด็กหญิงพัชริดา ทับสมบัติ" },

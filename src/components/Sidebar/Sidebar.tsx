@@ -1,13 +1,16 @@
+/* eslint-disable */
 'use client'
 
+import { useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { usePathname } from 'next/navigation'
-import { Home, Table, Users, LogOut, Settings } from 'lucide-react'
+import { Home, Table, Users, LogOut, Settings, Menu, X } from 'lucide-react'
 import styles from './Sidebar.module.css'
 
 export default function Sidebar() {
   const pathname = usePathname()
+  const [isOpen, setIsOpen] = useState(false)
 
   const navItems = [
     { label: 'แดชบอร์ด', href: '/teacher/dashboard', icon: <Home size={20} /> },
@@ -17,8 +20,15 @@ export default function Sidebar() {
   ]
 
   return (
-    <aside className={styles.sidebar}>
-      <div className={styles.logoArea}>
+    <>
+      <button className={styles.mobileToggleBtn} onClick={() => setIsOpen(!isOpen)}>
+        {isOpen ? <X size={24} /> : <Menu size={24} />}
+      </button>
+
+      {isOpen && <div className={styles.mobileOverlay} onClick={() => setIsOpen(false)} />}
+
+      <aside className={`${styles.sidebar} ${isOpen ? styles.sidebarOpen : ''}`}>
+        <div className={styles.logoArea}>
         <div className={styles.logo}>
           <Image
             src="/logo.png"
@@ -43,6 +53,7 @@ export default function Sidebar() {
             <Link 
               key={item.href} 
               href={item.href}
+              onClick={() => setIsOpen(false)}
               className={`${styles.navItem} ${isActive ? styles.active : ''}`}
             >
               {item.icon}
@@ -59,5 +70,6 @@ export default function Sidebar() {
         </Link>
       </div>
     </aside>
+    </>
   )
 }

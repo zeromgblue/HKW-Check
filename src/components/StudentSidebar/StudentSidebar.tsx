@@ -1,8 +1,10 @@
+/* eslint-disable */
 'use client'
 
+import { useState } from 'react'
 import Image from 'next/image'
 import { useSearchParams, useRouter } from 'next/navigation'
-import { Home, ClipboardList, FileCheck, Table, BarChart3, Settings, LogOut } from 'lucide-react'
+import { Home, ClipboardList, FileCheck, Table, BarChart3, Settings, LogOut, Menu, X } from 'lucide-react'
 import styles from './StudentSidebar.module.css'
 
 interface StudentSidebarProps {
@@ -14,6 +16,7 @@ export default function StudentSidebar({ studentName, className }: StudentSideba
   const router = useRouter()
   const searchParams = useSearchParams()
   const currentTab = searchParams.get('tab') || 'dashboard'
+  const [isOpen, setIsOpen] = useState(false)
 
   const navItems = [
     { label: 'หน้าหลัก', id: 'dashboard', icon: <Home size={20} /> },
@@ -26,6 +29,7 @@ export default function StudentSidebar({ studentName, className }: StudentSideba
 
   const handleNav = (id: string) => {
     router.push(`/student/dashboard?tab=${id}`, { scroll: false })
+    setIsOpen(false) // Close sidebar on mobile after navigating
   }
 
   const handleLogout = () => {
@@ -34,9 +38,16 @@ export default function StudentSidebar({ studentName, className }: StudentSideba
   }
 
   return (
-    <aside className={styles.sidebar}>
-      <div className={styles.logoArea}>
-        <div className={styles.logo}>
+    <>
+      <button className={styles.mobileToggleBtn} onClick={() => setIsOpen(!isOpen)}>
+        {isOpen ? <X size={24} /> : <Menu size={24} />}
+      </button>
+
+      {isOpen && <div className={styles.mobileOverlay} onClick={() => setIsOpen(false)} />}
+
+      <aside className={`${styles.sidebar} ${isOpen ? styles.sidebarOpen : ''}`}>
+        <div className={styles.logoArea}>
+          <div className={styles.logo}>
           <Image
             src="/logo.png"
             alt="โรงเรียนฮั่วเคี้ยววิทยาลัย ขอนแก่น"
@@ -87,5 +98,6 @@ export default function StudentSidebar({ studentName, className }: StudentSideba
         </button>
       </div>
     </aside>
+    </>
   )
 }

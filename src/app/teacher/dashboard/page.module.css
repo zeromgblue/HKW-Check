@@ -822,3 +822,74 @@
   font-family: inherit;
 }
 
+/* --- Mobile Responsive Rules --- */
+@media (max-width: 768px) {
+  .tabsContainer {
+    overflow-x: auto;
+    white-space: nowrap;
+    padding-bottom: 5px;
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  .tabsContainer::-webkit-scrollbar {
+    height: 4px;
+  }
+  .tabsContainer::-webkit-scrollbar-thumb {
+    background: rgba(0,0,0,0.1);
+    border-radius: 4px;
+  }
+
+  .studentCard {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  
+  .studentInfo {
+    width: 100%;
+    word-break: break-word;
+  }
+
+  .attendanceActions {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .attBtn {
+    flex: 1;
+    text-align: center;
+    padding: 0.5rem 0.2rem;
+    font-size: 0.9rem;
+  }
+
+  .statsGrid {
+    grid-template-columns: 1fr;
+  }
+  
+  .chartGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .headerTop {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .classSelectorWrapper {
+    width: 100%;
+  }
+  
+  .customDropdown {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .studentName {
+    font-size: 1rem;
+  }
+}
+

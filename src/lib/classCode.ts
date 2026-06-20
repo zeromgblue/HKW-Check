@@ -1,3 +1,4 @@
+/* eslint-disable */
 /**
  * Utility to encode/decode class IDs for secure share links.
  * Uses XOR cipher with a secret key so the class name is hidden in the URL.

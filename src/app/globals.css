@@ -55,6 +55,25 @@ html, body {
   font-family: 'Prompt', sans-serif;
   background-color: var(--bg-color);
   color: var(--text-dark);
+  overflow-x: hidden;
+}
+
+/* Base sizing down for mobile */
+@media (max-width: 768px) {
+  html {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  html {
+    font-size: 13px;
+  }
+}
+
+/* Prevent text overflow globally */
+* {
+  overflow-wrap: break-word;
 }
 
 a {

@@ -188,6 +188,8 @@
   align-items: flex-end;
   margin-bottom: 1.5rem;
   flex-shrink: 0;
+  flex-wrap: wrap;
+  gap: 1rem;
 }
 
 .title {
@@ -204,6 +206,7 @@
 .headerActions {
   display: flex;
   gap: 1rem;
+  flex-wrap: wrap;
 }
 
 .shareBtn, .saveBtn {
@@ -309,9 +312,9 @@
   border: 1px solid #e0e0e0;
   padding: 0;
   height: 44px;
-  width: 70px;
-  min-width: 70px;
-  max-width: 70px;
+  width: 80px;
+  min-width: 80px;
+  max-width: 80px;
 }
 
 .excelTable th {
@@ -349,7 +352,7 @@
   text-align: center;
   padding: 0 24px 0 4px;
   overflow: hidden;
-  text-overflow: ellipsis;
+  text-overflow: clip;
   white-space: nowrap;
 }
 .headerInput:focus {
@@ -710,4 +713,91 @@ select.modalInput {
 
 .toast.error {
   border-left: 4px solid #ff3b30;
+}
+
+/* --- Mobile Responsive Rules for Grid --- */
+
+.mobileTopBar {
+  display: none;
+}
+.btnText {
+  display: inline;
+}
+
+@media (max-width: 768px) {
+  .desktopTitleInfo {
+    display: none !important;
+  }
+  
+  .mobileTopBar {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    background: var(--white);
+    padding: 0.8rem 1rem;
+    border-radius: 12px;
+    margin-bottom: 1rem;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  }
+  
+  .mobileTopBarTitle {
+    font-weight: 700;
+    color: var(--primary-dark);
+    font-size: 1.1rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .header {
+    margin-bottom: 1rem;
+  }
+  
+  .headerActions {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+  }
+
+  .shareBtn, .saveBtn {
+    justify-content: center;
+    padding: 0.6rem;
+    font-size: 0.85rem;
+  }
+
+  .toolbar {
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+  
+  .actionBtn {
+    flex: 1 1 calc(50% - 0.5rem);
+    justify-content: center;
+    font-size: 0.9rem;
+    padding: 0.6rem;
+  }
+  
+  .btnText {
+    display: none; /* Hide text on small screens if icons are clear enough, or keep it short */
+  }
+  
+  /* Reduce sticky col 2 width so it leaves room for horizontal scroll */
+  .stickyCol2 {
+    min-width: 120px !important;
+    width: 120px;
+    max-width: 120px;
+  }
+}
+
+@media (max-width: 480px) {
+  .headerActions {
+    grid-template-columns: 1fr;
+  }
+  .stickyCol2 {
+    min-width: 100px !important;
+    width: 100px;
+    max-width: 100px;
+  }
 }

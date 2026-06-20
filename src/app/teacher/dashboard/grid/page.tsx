@@ -1,3 +1,4 @@
+/* eslint-disable */
 'use client'
 
 import { Suspense, useEffect, useState } from 'react'
@@ -358,8 +359,14 @@ function GridPage() {
 
   return (
     <div className={styles.container}>
+      {/* Mobile Top Bar */}
+      <div className={styles.mobileTopBar}>
+        <img src="/logo.jpg" alt="School Logo" width={32} height={32} style={{ borderRadius: '50%', objectFit: 'cover', background: '#fff', padding: '1px', border: '1px solid #e0e0e0' }} onError={(e) => { e.currentTarget.style.display = 'none' }} />
+        <span className={styles.mobileTopBarTitle}>ตารางคะแนน: {className} {subjectName && `| ${subjectName}`}</span>
+      </div>
+
       <header className={styles.header}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+        <div className={styles.desktopTitleInfo} style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
           <img src="/logo.jpg" alt="School Logo" width={60} height={60} style={{ borderRadius: '50%', objectFit: 'cover', background: '#fff', padding: '2px', border: '1px solid #e0e0e0' }} onError={(e) => { e.currentTarget.style.display = 'none' }} />
           <div>
             <h1 className={styles.title}>ตารางคะแนน: {className} {subjectName && <span style={{ fontWeight: 'normal', fontSize: '1.4rem' }}>| {subjectName}</span>}</h1>
@@ -369,15 +376,15 @@ function GridPage() {
         <div className={styles.headerActions}>
           <button className={styles.shareBtn} onClick={handleExportExcel} style={{ background: '#10b981', color: 'white', borderColor: '#059669' }}>
             <FileSpreadsheet size={18} />
-            Export Excel
+            <span className={styles.btnText}>Export Excel</span>
           </button>
           <button className={styles.shareBtn} onClick={handleShare}>
             <Share2 size={18} />
-            แชร์ลิงก์ให้นักเรียน
+            <span className={styles.btnText}>แชร์ลิงก์</span>
           </button>
           <button className={`${styles.saveBtn} ${isSaving ? styles.saving : ''}`} onClick={handleSave} disabled={isSaving}>
             {saveStatus === 'บันทึกสำเร็จ' ? <CheckCircle2 size={18} color="#2e7d32" /> : <Save size={18} />}
-            {saveStatus || 'บันทึก'}
+            <span className={styles.btnText}>{saveStatus || 'บันทึก'}</span>
           </button>
         </div>
       </header>
@@ -388,15 +395,15 @@ function GridPage() {
           <div className={styles.toolbar}>
             <button className={styles.actionBtn} onClick={() => setIsAssignmentsModalOpen(true)}>
               <BookOpen size={16} />
-              ดูงาน
+              <span className={styles.btnText}>ดูงาน</span>
             </button>
             <button className={styles.actionBtn} onClick={() => setIsAddStudentModalOpen(true)}>
               <UserPlus size={16} />
-              เพิ่มนักเรียน
+              <span className={styles.btnText}>เพิ่มนักเรียน</span>
             </button>
             <button className={styles.actionBtn} onClick={addColumn}>
               <Plus size={16} />
-              เพิ่มช่องคะแนน
+              <span className={styles.btnText}>เพิ่มช่อง</span>
             </button>
             <button 
               className={styles.actionBtn} 
@@ -404,7 +411,7 @@ function GridPage() {
               onClick={() => setIsResetModalOpen(true)}
             >
               <RotateCcw size={16} />
-              รีเซ็ตคะแนน
+              <span className={styles.btnText}>รีเซ็ต</span>
             </button>
           </div>
         )

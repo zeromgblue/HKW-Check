@@ -9,9 +9,9 @@
   display: flex;
   flex-direction: column;
   box-shadow: 2px 0 10px rgba(0,0,0,0.02);
-  z-index: 100;
+  z-index: 1000;
   font-family: 'Prompt', sans-serif;
-  transition: background-color 0.3s ease, border-color 0.3s ease;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.3s ease, border-color 0.3s ease;
 }
 
 .logoArea {
@@ -173,31 +173,66 @@
   background-color: #fff1f2;
 }
 
+/* Mobile Toggle and Overlay */
+.mobileToggleBtn {
+  display: none;
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 1001;
+  background: white;
+  border: 1px solid rgba(0,0,0,0.1);
+  border-radius: 12px;
+  width: 45px;
+  height: 45px;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  cursor: pointer;
+  color: var(--text-dark);
+}
+
+.mobileOverlay {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.4);
+  backdrop-filter: blur(4px);
+  z-index: 999;
+  animation: fadeIn 0.3s ease;
+}
+
 @media (max-width: 768px) {
-  .sidebar {
-    width: 70px;
-    overflow: hidden;
+  .mobileToggleBtn {
+    display: flex;
   }
   
-  .logoArea {
-    justify-content: center;
-    padding: 1rem;
+  .mobileOverlay {
+    display: block;
+  }
+
+  .sidebar {
+    width: 280px;
+    transform: translateX(-100%);
+  }
+  
+  .sidebarOpen {
+    transform: translateX(0);
   }
   
   .logoTitle, .logoSub, .navItem span, .userDetails, .logoutBtn span {
-    display: none;
+    display: block; /* Restore text since sidebar is now a full drawer */
   }
   
   .navItem {
-    justify-content: center;
-    padding: 0.85rem;
+    justify-content: flex-start;
   }
   
   .userInfo {
-    justify-content: center;
+    justify-content: flex-start;
   }
   
   .logoutBtn {
-    justify-content: center;
+    justify-content: flex-start;
   }
 }
